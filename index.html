@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dictionary Pro</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Your stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">Dictionary <span>Pro</span></div>
+
+      <div class="controls">
+        <button id="toggle-theme" class="icon-btn" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+        <button id="word-of-day" class="btn">Word of the Day</button>
+      </div>
+    </header>
+
+    <section class="search-card">
+      <div class="search-row">
+        <div class="search-input">
+          <input id="inp-word" type="search" placeholder="Search a word..." autocomplete="off" />
+          <ul id="suggestions" class="suggestions" role="listbox" aria-label="Suggestions"></ul>
+        </div>
+
+        <div class="actions">
+          <button id="search-btn" class="btn primary">Search</button>
+          <button id="clear-history" class="btn ghost">Clear History</button>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <div id="loader" class="loader hidden">Loading...</div>
+        <div id="history" class="history"></div>
+      </div>
+    </section>
+
+    <section id="result" class="result" aria-live="polite"></section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h4>Favorites</h4>
+        <ul id="favorites"></ul>
+      </div>
+      <div class="panel">
+        <h4>Recent Searches</h4>
+        <ul id="recent"></ul>
+      </div>
+    </aside>
+
+    <!-- Audio element for pronunciation -->
+    <audio id="sound"></audio>
+
+    <!-- floating waveform animation -->
+    <div id="waveform" class="waveform hidden" aria-hidden="true">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </main>
+
+  <!-- Your script -->
+  <script src="script.js"></script>
+</body>
+</html>
